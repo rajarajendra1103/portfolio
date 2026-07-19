@@ -1,0 +1,83 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { ArrowRight, Github, Linkedin, Mail, Youtube } from 'lucide-react';
+
+const Hero = () => {
+    return (
+        <section className="min-h-[80vh] flex flex-col justify-center items-center relative py-20">
+            <motion.div
+                initial={{ opacity: 0, scale: 0.5 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.8 }}
+                className="text-center z-10"
+            >
+                <motion.span
+                    className="text-neon-green font-orbitron tracking-widest text-sm mb-4 block"
+                    animate={{ opacity: [0.5, 1, 0.5] }}
+                    transition={{ duration: 3, repeat: Infinity }}
+                >
+                    WELCOME TO MY UNIVERSE
+                </motion.span>
+
+                <h1 className="text-5xl md:text-7xl font-bold mb-6">
+                    Hi, I'm <span className="text-gradient">Rajendra Prasad</span>
+                </h1>
+
+                <h2 className="text-2xl md:text-3xl text-gray-300 mb-8 font-light">
+                    Futuristic <span className="text-neon-blue font-semibold">Vibe Coding</span> & Data Science
+                </h2>
+
+                <p className="max-w-xl mx-auto text-gray-400 mb-10 leading-relaxed">
+                    Computer Science Student specializing in Data Science. Building next-gen web experiences with React and AI.
+                </p>
+
+                <div className="flex gap-6 justify-center">
+                    <motion.a
+                        href="#projects"
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        className="bg-neon-blue text-black font-bold py-3 px-8 rounded-full flex items-center gap-2 shadow-[0_0_20px_rgba(0,243,255,0.4)] hover:shadow-[0_0_40px_rgba(0,243,255,0.6)] transition-shadow"
+                    >
+                        View Projects <ArrowRight size={20} />
+                    </motion.a>
+
+                    <motion.a
+                        href="#contact"
+                        whileHover={{ scale: 1.05 }}
+                        whileTap={{ scale: 0.95 }}
+                        className="border border-neon-purple text-neon-purple font-bold py-3 px-8 rounded-full hover:bg-neon-purple hover:text-white transition-colors"
+                    >
+                        Contact Me
+                    </motion.a>
+                </div>
+
+                <div className="mt-12 flex gap-6 justify-center">
+                    <a href="https://github.com/rajarajendra1103" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors"><Github size={24} /></a>
+                    <a href="https://www.linkedin.com/in/raja-rajendra-prasad-chodagiri-67256331b" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors"><Linkedin size={24} /></a>
+                    <a href="https://www.youtube.com/@rajarajendraprasadch7" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors"><Youtube size={24} /></a>
+                    <a href="mailto:rajarajendraprasad123@gmail.com" className="text-gray-400 hover:text-white transition-colors"><Mail size={24} /></a>
+                </div>
+            </motion.div>
+
+            {/* Floating 3D-like Elements */}
+            <motion.div
+                className="absolute top-20 left-10 w-24 h-24 border-2 border-neon-pink/30 rounded-lg hidden md:block"
+                animate={{
+                    rotate: [0, 180, 360],
+                    y: [0, -30, 0]
+                }}
+                transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
+            />
+            <motion.div
+                className="absolute bottom-20 right-10 w-32 h-32 border border-neon-blue/20 rounded-full hidden md:block"
+                animate={{
+                    scale: [1, 1.2, 1],
+                    x: [0, -20, 0]
+                }}
+                transition={{ duration: 8, repeat: Infinity }}
+            />
+        </section>
+    );
+};
+
+export default Hero;
