@@ -7,7 +7,7 @@ const Education = () => {
             school: "NRI Institute of Technology",
             degree: "B.Tech in CSD",
             year: "2024 – Present",
-            score: "GPA: 6.7 / 10.0",
+            score: "GPA: 7.4 / 10.0",
             location: "Vijayawada"
         },
         {
