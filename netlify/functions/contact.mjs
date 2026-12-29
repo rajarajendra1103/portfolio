@@ -35,17 +35,19 @@ export default async function contact(request) {
     return new Response(null, { status: 400 })
   }
 
-  const pass = env.GMAIL_APP_PASSWORD?.replace(/\s/g, '')
-  if (!pass) return new Response(null, { status: 503 })
+  const user = env.BREVO_SMTP_USER?.trim()
+  const pass = env.BREVO_SMTP_KEY?.trim()
+  const sender = env.BREVO_SENDER_EMAIL?.trim()
+  if (!user || !pass || !sender) return new Response(null, { status: 503 })
 
   try {
     const mailer = nodemailer.createTransport({
-      host: 'smtp.gmail.com', port: 465, secure: true,
-      auth: { user: inbox, pass },
+      host: 'smtp-relay.brevo.com', port: 587, secure: false, requireTLS: true,
+      auth: { user, pass },
       connectionTimeout: 8000, greetingTimeout: 8000, socketTimeout: 15000,
     })
     await mailer.sendMail({
-      from: inbox, to: inbox, replyTo: email,
+      from: sender, to: inbox, replyTo: email,
       subject: 'New portfolio contact',
       text: `From: ${name} <${email}>\n\n${message}`,
     })

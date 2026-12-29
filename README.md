@@ -16,6 +16,12 @@ The React Compiler is not enabled on this template because of its impact on dev 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project...
 ## Contact form on Netlify
 
-Deploy with `npm run build` and publish `dist` from the repository root. Netlify discovers `netlify/functions/contact.mjs` and serves it at `/api/contact`. Enable Google 2-Step Verification for the Gmail address listed in Contact and create a dedicated app password. Set `GMAIL_APP_PASSWORD` in the Netlify site's environment variables for production with Functions access. Redeploy after changing the secret. Never use a VITE_ prefix or commit the password.
+Deploy with `npm run build` and publish `dist` from the repository root. Netlify discovers `netlify/functions/contact.mjs` and serves it at `/api/contact`. Set these production environment variables in Netlify with Functions access.
+
+- `BREVO_SMTP_USER` is your Brevo SMTP login.
+- `BREVO_SMTP_KEY` is a dedicated Brevo SMTP key.
+- `BREVO_SENDER_EMAIL` is the sender address verified in Brevo.
+
+Redeploy after changing these settings. Never use a `VITE_` prefix or commit credentials. The function requires STARTTLS on port 587 at `smtp-relay.brevo.com`.
 
 The form delivers to the portfolio owner only. Reply in Gmail to respond to the visitor. Run `node --test tests/contact.test.mjs` for offline tests. Use Netlify Dev to exercise the function locally. Plain Vite serves only the frontend.

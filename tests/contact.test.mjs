@@ -20,22 +20,37 @@ test('rejects invalid submissions before SMTP', async () => {
 })
 
 test('sends only to the portfolio owner and handles unavailable SMTP', async t => {
-  const previous = env.GMAIL_APP_PASSWORD
-  t.after(() => {
-    if (previous === undefined) delete env.GMAIL_APP_PASSWORD
-    else env.GMAIL_APP_PASSWORD = previous
-  })
+  const settings = {
+    BREVO_SMTP_USER: 'login@example.org',
+    BREVO_SMTP_KEY: 'test-only',
+    BREVO_SENDER_EMAIL: 'verified@example.org',
+  }
+  for (const key of Object.keys(settings)) {
+    const previous = env[key]
+    t.after(() => {
+      if (previous === undefined) delete env[key]
+      else env[key] = previous
+    })
+  }
+  Object.assign(env, settings)
   const send = t.mock.fn(async () => ({}))
   const transport = t.mock.method(nodemailer, 'createTransport', () => ({ sendMail: send }))
-  delete env.GMAIL_APP_PASSWORD
-  assert.equal((await submit()).status, 503)
-  env.GMAIL_APP_PASSWORD = 'test-only'
+  for (const key of Object.keys(settings)) {
+    delete env[key]
+    assert.equal((await submit()).status, 503)
+    env[key] = settings[key]
+  }
+  assert.equal(transport.mock.callCount(), 0)
   const result = await submit({ to: 'another@example.org' })
   assert.deepEqual(await result.json(), { sent: true })
   const options = transport.mock.calls[0].arguments[0]
-  assert.equal(options.secure, true)
-  assert.equal(options.host, 'smtp.gmail.com')
+  assert.equal(options.host, 'smtp-relay.brevo.com')
+  assert.equal(options.port, 587)
+  assert.equal(options.secure, false)
+  assert.equal(options.requireTLS, true)
+  assert.deepEqual(options.auth, { user: settings.BREVO_SMTP_USER, pass: settings.BREVO_SMTP_KEY })
   const mail = send.mock.calls[0].arguments[0]
+  assert.equal(mail.from, settings.BREVO_SENDER_EMAIL)
   assert.equal(mail.to, 'rajarajendraprasad123@gmail.com')
   assert.equal(mail.replyTo, visitor.email)
   assert.ok(mail.text.includes(visitor.message))
