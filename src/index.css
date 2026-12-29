@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 @layer base {
+  section[id] {
+    scroll-margin-top: 2rem;
+  }
+
   body {
     @apply bg-dark text-white font-inter overflow-x-hidden;
   }
@@ -63,4 +67,36 @@
 ::selection {
   background: #00f3ff;
   color: #000;
+}
+.skill-tile {
+  @apply relative isolate overflow-hidden rounded-3xl border border-white/10 bg-[#0b0d15] p-4 sm:p-6 text-left flex flex-col min-h-36 sm:min-h-44 transition-colors;
+  overflow-wrap: anywhere;
+}
+
+.skill-tile::before, .skill-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.skill-tile::before {
+  background: radial-gradient(220px circle at var(--x, 15%) var(--y, 10%), var(--accent), transparent 80%);
+  opacity: .1;
+  transition: opacity .3s;
+}
+
+.skill-tile::after {
+  background-image: linear-gradient(#ffffff12 1px, transparent 1px), linear-gradient(90deg, #ffffff12 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(circle at var(--x, 15%) var(--y, 10%), black, transparent 85%);
+}
+
+.skill-tile:is(:hover, :focus-visible, [aria-expanded=true]) {
+  border-color: var(--accent);
+}
+
+.skill-tile:is(:hover, :focus-visible, [aria-expanded=true])::before {
+  opacity: .27;
 }

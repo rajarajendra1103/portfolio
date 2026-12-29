@@ -1,105 +1,63 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { MorphingCardStack } from '@/components/ui/morphing-card-stack';
-import {
-    ShieldCheck,
-    Sprout,
-    Compass,
-    Terminal,
-    Zap,
-    Building2
-} from 'lucide-react';
-import checkerImg from '../assets/Checker.png';
-import argoImg from '../assets/Argo.png';
-import travelGuideImg from '../assets/Travel Guide.png';
-import skillImg from '../assets/Skill.png';
-import shadowImg from '../assets/shadow.png';
-import civicImg from '../assets/civic.png';
+import { ArrowUpRight, Github, Play } from 'lucide-react'
 
-const Projects = () => {
-    const projects = [
-        {
-            id: "1",
-            title: "CivicTwin AI",
-            description: "A state-of-the-art AI-powered Digital Twin platform for urban planners, leveraging LLMs to simulate socio-economic and environmental impacts of infrastructure projects in real-time.",
-            icon: <Building2 className="w-6 h-6 text-neon-pink" />,
-            image: civicImg,
-            githubUrl: "https://github.com/rajarajendra1103/CivicTwin-AI.git",
-            demoUrl: "https://youtu.be/EnsMC_Gtynk?si=Wjba3BBAf7J39IQ5",
-            color: "#1a1a1a"
-        },
-        {
-            id: "2",
-            title: "SkillMap Engine",
-            description: "Next-Generation career diagnostic engine and developer skill profiler powered by Amazon Bedrock (Nova) and real-time telemetry.",
-            icon: <Zap className="w-6 h-6 text-yellow-400" />,
-            image: skillImg,
-            githubUrl: "https://github.com/rajarajendra1103/SkillMap-Engine.git",
-            demoUrl: "https://youtu.be/tm3IZDHevXQ?si=sE9HH2iwZrvobFN3",
-            color: "#1a1a1a"
-        },
-        {
-            id: "3",
-            title: "Shadow Coder",
-            description: "A next-generation technical interview and developer evaluation platform with high-fidelity playback, paste-event detection, and deep metric insights.",
-            icon: <Terminal className="w-6 h-6 text-neon-purple" />,
-            image: shadowImg,
-            githubUrl: "https://github.com/rajarajendra1103/ShadowCoder.git",
-            demoUrl: "https://youtu.be/k-Inl-gdlZY?si=_TL_S1OKn9kYFK4B",
-            color: "#1a1a1a"
-        },
-        {
-            id: "4",
-            title: "AgroPilot",
-            description: "An organic agricultural software featuring a detailed 10-stage seasonal roadmap, NPOP compliance tracking, and automated reporting with a glassmorphic BYOK API management system.",
-            icon: <Sprout className="w-6 h-6 text-emerald-400" />,
-            image: argoImg,
-            githubUrl: "https://github.com/rajarajendra1103/AgroPilot.git",
-            color: "#1a1a1a"
-        },
-        {
-            id: "5",
-            title: "AI Checker",
-            description: "Detect misinformation with real-time analysis from a Multiplex News Engine. Use a neural network with the Ice Glass UI to provide verifiable truth.",
-            icon: <ShieldCheck className="w-6 h-6 text-neon-blue" />,
-            image: checkerImg,
-            githubUrl: "https://github.com/rajarajendra1103/AI-Checker.git",
-            color: "#1a1a1a"
-        },
-        {
-            id: "6",
-            title: "AI Travel Guide & Planner",
-            description: "A smart, AI-driven Travel Guide & Planner. Scrapes real-time official tourism sites using Playwright + Gemini AI to deliver structured travel plans, packing lists, city guides, and an interactive AI travel assistant.",
-            icon: <Compass className="w-6 h-6 text-cyan-400" />,
-            image: travelGuideImg,
-            githubUrl: "https://github.com/rajarajendra1103/tavel-guide.git",
-            color: "#1a1a1a"
-        }
-    ];
+// Adapted from Course Design Cards by @kristen17.
+const projects = [
+  {
+    title: 'Histograph', category: 'Research', cover: 'histograph', color: '#c4a4ff',
+    summary: 'Explore connections between historical events and trace claims back to passages in primary sources.',
+  },
+  {
+    title: 'TubeSearch', category: 'Video discovery', cover: 'tube', color: '#90baff',
+    summary: 'Find YouTube videos by year and duration, compare searches side by side and watch results inline.',
+    demo: 'https://tubesearch.netlify.app/',
+  },
+  {
+    title: 'ReconIQ', category: 'Finance', cover: 'reconiq', color: '#5eead4',
+    summary: 'Match payments to settlement statements, spot missing payouts and forecast cash flow for online stores.',
+  },
+  {
+    title: 'CivicTwin AI', category: 'Urban planning', cover: 'civic', color: '#67e8f9',
+    summary: 'Simulate infrastructure changes in a digital city and explore their social and environmental impact.',
+    video: 'https://youtu.be/EnsMC_Gtynk',
+  },
+  {
+    title: 'AgroPilot', category: 'Agriculture', cover: 'agro', color: '#bef264',
+    summary: 'Plan an organic growing season in ten stages, track compliance and generate farm reports.',
+  },
+  {
+    title: 'AI Checker', category: 'Media', cover: 'checker', color: '#fdad89',
+    summary: 'Compare claims against multiple news sources to look for signs of misinformation.',
+  },
+]
 
-    return (
-        <section id="projects" className="py-20 min-h-[600px] flex flex-col justify-center">
-            <motion.h2
-                initial={{ opacity: 0, x: -50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                className="text-4xl font-bold mb-16 text-center"
-            >
-                Featured <span className="text-gradient">Projects</span>
-            </motion.h2>
-
-            <motion.div
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                className="mb-20 flex justify-center"
-            >
-                <div className="w-full max-w-md">
-                    <MorphingCardStack cards={projects} />
-                </div>
-            </motion.div>
-        </section>
-    );
-};
-
-export default Projects;
+export default function Projects() {
+  return (
+    <section id="projects" className="max-w-6xl mx-auto pt-16">
+      <h2 className="text-3xl sm:text-4xl font-bold mb-8 text-center">Featured <span className="text-gradient">Projects</span></h2>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {projects.map(({ title, category, cover, color, summary, demo, video }) => (
+          <article key={title} style={{ '--accent': color }}
+            className="group flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#10121d] transition-colors hover:border-[var(--accent)] focus-within:border-[var(--accent)]">
+            <div className="aspect-[1.75] overflow-hidden">
+              <img src={`/projects/${cover}.webp`} alt="" loading="lazy"
+                className="w-full h-full object-cover motion-safe:transition-transform duration-500 motion-safe:group-hover:scale-105" />
+            </div>
+            <div className="p-5 flex-1">
+              <p className="text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">{category}</p>
+              <h3 className="text-xl font-bold mt-2 mb-3">{title}</h3>
+              <p className="text-slate-300 text-sm leading-6">{summary}</p>
+            </div>
+            <footer className="flex items-center justify-between px-5 py-3 border-t border-white/10 bg-black/25">
+              {video && <a className="flex items-center gap-1 text-sm hover:underline min-h-11" href={video} target="_blank" rel="noreferrer"><Play size={16} /> Video</a>}
+              <a href={demo || `https://github.com/rajarajendra1103/${title.replaceAll(' ', '-')}`}
+                target="_blank" rel="noreferrer" aria-label={`${title} ${demo ? 'live demo' : 'on GitHub'}`}
+                className="ml-auto flex items-center gap-2 rounded-full px-4 min-h-11 text-sm font-semibold text-black bg-[var(--accent)] hover:brightness-110">
+                {!demo && <Github size={16} />}{demo ? 'Live demo' : 'GitHub'} <ArrowUpRight size={17} />
+              </a>
+            </footer>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}

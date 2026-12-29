@@ -1,14 +1,14 @@
 "use client";
 
 import React, { useState, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 
 const TestimonialCard = ({ handleShuffle, project, position, index }) => {
     const dragRef = useRef(0);
     const isFront = position === "front";
 
     return (
-        <motion.div
+        <Motion.div
             style={{
                 zIndex: position === "front" ? "2" : position === "middle" ? "1" : "0"
             }}
@@ -65,7 +65,7 @@ const TestimonialCard = ({ handleShuffle, project, position, index }) => {
                 <span className="text-neon-blue font-medium">Swipe to shuffle &rarr;</span>
                 <span className="text-gray-500 font-mono">0{index + 1}</span>
             </div>
-        </motion.div>
+        </Motion.div>
     );
 };
 

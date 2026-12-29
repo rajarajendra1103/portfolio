@@ -1,25 +1,25 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { ArrowRight, Github, Linkedin, Mail, Youtube } from 'lucide-react';
 
 const Hero = () => {
     return (
-        <section className="min-h-[80vh] flex flex-col justify-center items-center relative py-20">
-            <motion.div
+        <section className="min-h-[80vh] flex flex-col justify-center items-center relative py-10 sm:py-20">
+            <Motion.div
                 initial={{ opacity: 0, scale: 0.5 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.8 }}
-                className="text-center z-10"
+                className="text-center w-full z-10"
             >
-                <motion.span
+                <Motion.span
                     className="text-neon-green font-orbitron tracking-widest text-sm mb-4 block"
                     animate={{ opacity: [0.5, 1, 0.5] }}
                     transition={{ duration: 3, repeat: Infinity }}
                 >
                     WELCOME TO MY UNIVERSE
-                </motion.span>
+                </Motion.span>
 
-                <h1 className="text-5xl md:text-7xl font-bold mb-6">
+                <h1 className="text-[clamp(1.75rem,8vw,3rem)] leading-tight md:text-7xl font-bold mb-6">
                     Hi, I'm <span className="text-gradient">Raja Rajendra Prasad</span>
                 </h1>
 
@@ -31,36 +31,36 @@ const Hero = () => {
                     Computer Science Student specializing in Data Science. Building next-gen web experiences with React and AI.
                 </p>
 
-                <div className="flex gap-6 justify-center">
-                    <motion.a
+                <div className="flex flex-col sm:flex-row gap-3 sm:gap-6 justify-center">
+                    <Motion.a
                         href="#projects"
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
-                        className="bg-neon-blue text-black font-bold py-3 px-8 rounded-full flex items-center gap-2 shadow-[0_0_20px_rgba(0,243,255,0.4)] hover:shadow-[0_0_40px_rgba(0,243,255,0.6)] transition-shadow"
+                        className="bg-neon-blue text-black font-bold py-3 px-8 rounded-full flex justify-center items-center gap-2 shadow-[0_0_20px_rgba(0,243,255,0.4)] hover:shadow-[0_0_40px_rgba(0,243,255,0.6)] transition-shadow"
                     >
                         View Projects <ArrowRight size={20} />
-                    </motion.a>
+                    </Motion.a>
 
-                    <motion.a
+                    <Motion.a
                         href="#contact"
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                         className="border border-neon-purple text-neon-purple font-bold py-3 px-8 rounded-full hover:bg-neon-purple hover:text-white transition-colors"
                     >
                         Contact Me
-                    </motion.a>
+                    </Motion.a>
                 </div>
 
-                <div className="mt-12 flex gap-6 justify-center">
+                <div className="mt-12 flex flex-col sm:flex-row gap-3 sm:gap-6 justify-center">
                     <a href="https://github.com/rajarajendra1103" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors"><Github size={24} /></a>
                     <a href="https://www.linkedin.com/in/raja-rajendra-prasad-chodagiri-67256331b" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors"><Linkedin size={24} /></a>
                     <a href="https://www.youtube.com/@rajarajendraprasadch7" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors"><Youtube size={24} /></a>
                     <a href="mailto:rajarajendraprasad123@gmail.com" className="text-gray-400 hover:text-white transition-colors"><Mail size={24} /></a>
                 </div>
-            </motion.div>
+            </Motion.div>
 
             {/* Floating 3D-like Elements */}
-            <motion.div
+            <Motion.div
                 className="absolute top-20 left-10 w-24 h-24 border-2 border-neon-pink/30 rounded-lg hidden md:block"
                 animate={{
                     rotate: [0, 180, 360],
@@ -68,7 +68,7 @@ const Hero = () => {
                 }}
                 transition={{ duration: 10, repeat: Infinity, ease: "linear" }}
             />
-            <motion.div
+            <Motion.div
                 className="absolute bottom-20 right-10 w-32 h-32 border border-neon-blue/20 rounded-full hidden md:block"
                 animate={{
                     scale: [1, 1.2, 1],

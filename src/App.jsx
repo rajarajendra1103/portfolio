@@ -13,7 +13,7 @@ function App() {
     <div className="min-h-screen text-white selection:bg-neon-blue selection:text-black">
       <Background />
       <Navbar />
-      <main className="container mx-auto px-4 pt-24 pb-12 space-y-24">
+      <main className="container mx-auto px-4 pt-24 pb-12 space-y-14 sm:space-y-24">
         <Hero />
         <About />
         <Skills />

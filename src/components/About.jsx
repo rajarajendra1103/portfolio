@@ -1,12 +1,12 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { User, Code2, Brain, Sparkles } from 'lucide-react';
 
 const About = () => {
     return (
         <section id="about" className="py-12 relative">
-            <div className="glass rounded-3xl p-8 md:p-12 border-l-4 border-neon-purple shadow-[0_0_30px_rgba(176,38,255,0.15)]">
-                <motion.div
+            <div className="glass rounded-3xl p-4 sm:p-8 lg:p-12 border-l-4 border-neon-purple shadow-[0_0_30px_rgba(176,38,255,0.15)]">
+                <Motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -14,10 +14,10 @@ const About = () => {
                 >
                     <div className="flex items-center gap-3 mb-8">
                         <User className="text-neon-purple" size={36} />
-                        <h2 className="text-4xl font-bold text-neon-purple font-orbitron tracking-wide">About Me</h2>
+                        <h2 className="text-2xl sm:text-4xl font-bold text-neon-purple font-orbitron tracking-wide">About Me</h2>
                     </div>
 
-                    <div className="grid md:grid-cols-2 gap-10 items-center">
+                    <div className="grid lg:grid-cols-2 gap-10 items-center">
                         <div className="space-y-6">
                             <p className="text-gray-300 text-lg leading-relaxed">
                                 I am a <strong className="text-white font-semibold">Computer Science student</strong> specializing in <span className="text-neon-blue">Data Science</span> at NRI Institute of Technology, Vijayawada.
@@ -47,7 +47,7 @@ const About = () => {
                             </div>
                         </div>
                     </div>
-                </motion.div>
+                </Motion.div>
             </div>
         </section>
     );

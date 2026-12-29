@@ -1,7 +1,8 @@
 "use client"
 
+import { Code2 } from "lucide-react"
 import { useState } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { motion as Motion, AnimatePresence } from "framer-motion"
 
 import htmlImg from "../../assets/html.png"
 import cssImg from "../../assets/css.png"
@@ -84,36 +85,28 @@ const enterAnimation = {
 }
 
 function CardContent({ contentType }) {
+    const [imageFailed, setImageFailed] = useState(false)
     const data = cardData[contentType]
 
     return (
         <div className="flex h-full w-full flex-col gap-4">
             <div className="-outline-offset-1 flex h-[200px] w-full items-center justify-center overflow-hidden rounded-xl outline outline-black/10 dark:outline-white/10">
-                <img
-                    src={data.image || "/placeholder.svg"}
-                    alt={data.title}
-                    className="h-full w-full select-none object-cover"
-                />
+                {imageFailed ? (
+                    <Code2 aria-hidden="true" size={96} className="text-neon-purple" />
+                ) : (
+                    <img
+                        src={data.image}
+                        alt={data.title}
+                        onError={() => setImageFailed(true)}
+                        className="h-full w-full select-none object-cover"
+                    />
+                )}
             </div>
             <div className="flex w-full items-center justify-between gap-2 px-3 pb-6">
                 <div className="flex min-w-0 flex-1 flex-col text-black">
                     <span className="truncate font-medium text-lg">{data.title}</span>
                     <span className="text-sm text-gray-500">{data.description || "Tech Skill"}</span>
                 </div>
-                <button className="flex h-10 shrink-0 cursor-pointer select-none items-center gap-0.5 rounded-full bg-black pl-4 pr-3 text-sm font-medium text-white hover:bg-gray-800 transition-colors">
-                    View
-                    <svg
-                        width="16"
-                        height="16"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="square"
-                    >
-                        <path d="M9.5 18L15.5 12L9.5 6" />
-                    </svg>
-                </button>
             </div>
         </div>
     )
@@ -131,7 +124,7 @@ function AnimatedCard({
     const initialAnim = index === 2 ? enterAnimation : undefined
 
     return (
-        <motion.div
+        <Motion.div
             key={card.id}
             initial={initialAnim}
             animate={{ y, scale }}
@@ -150,7 +143,7 @@ function AnimatedCard({
             className="absolute flex h-[350px] w-[300px] sm:w-[350px] items-center justify-center overflow-hidden rounded-xl border border-white/20 bg-white p-2 shadow-2xl will-change-transform"
         >
             <CardContent contentType={card.contentType} />
-        </motion.div>
+        </Motion.div>
     )
 }
 

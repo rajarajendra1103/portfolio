@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 
 const Education = () => {
     const education = [
@@ -7,7 +7,7 @@ const Education = () => {
             school: "NRI Institute of Technology",
             degree: "B.Tech in CSD",
             year: "2024 – Present",
-            score: "GPA: 7.4 / 10.0",
+            score: "GPA: 7.1 / 10.0",
             location: "Vijayawada"
         },
         {
@@ -28,17 +28,17 @@ const Education = () => {
 
     return (
         <section id="education" className="py-20">
-            <h2 className="text-4xl font-bold mb-16 text-center text-neon-green">Education Journey</h2>
+            <h2 className="text-2xl sm:text-4xl font-bold mb-16 text-center text-neon-green">Education Journey</h2>
 
             <div className="max-w-3xl mx-auto space-y-8 relative">
                 {/* Vertical Line */}
                 <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-neon-green via-neon-blue to-neon-purple opacity-30" />
 
                 {education.map((item, index) => (
-                    <motion.div
+                    <Motion.div
                         key={index}
-                        initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-                        whileInView={{ opacity: 1, x: 0 }}
+                        initial={{ opacity: 0, y: 16 }}
+                        whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                         className={`relative flex items-center gap-8 ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
                     >
@@ -46,8 +46,8 @@ const Education = () => {
                         <div className="absolute left-4 md:left-1/2 -translate-x-1/2 w-4 h-4 bg-black border-2 border-neon-green rounded-full z-10 box-content" />
 
                         {/* Content Card */}
-                        <div className={`ml-12 md:ml-0 md:w-1/2 ${index % 2 === 0 ? 'md:pr-12 md:text-right' : 'md:pl-12'}`}>
-                            <div className="glass p-6 rounded-xl hover:border-white/30 transition-colors">
+                        <div className={`min-w-0 [overflow-wrap:anywhere] ml-10 md:ml-0 md:w-1/2 ${index % 2 === 0 ? 'md:pr-12 md:text-right' : 'md:pl-12'}`}>
+                            <div className="glass p-4 sm:p-6 rounded-xl hover:border-white/30 transition-colors">
                                 <span className="text-neon-blue text-sm font-mono mb-2 block">{item.year}</span>
                                 <h3 className="text-xl font-bold text-white mb-1">{item.school}</h3>
                                 <p className="text-gray-300 text-sm mb-2">{item.degree}</p>
@@ -58,7 +58,7 @@ const Education = () => {
                                 </div>
                             </div>
                         </div>
-                    </motion.div>
+                    </Motion.div>
                 ))}
             </div>
         </section>
