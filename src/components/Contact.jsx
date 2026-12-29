@@ -1,8 +1,33 @@
+import { useState } from 'react';
 import { phoneUrl } from './profile';
 import { motion as Motion } from 'framer-motion';
 import { Mail, Phone, Send } from 'lucide-react';
 
 const Contact = () => {
+    const [status, setStatus] = useState('idle');
+
+    async function submit(event) {
+        event.preventDefault();
+        if (status === 'sending') return;
+        const form = event.currentTarget;
+        const body = JSON.stringify(Object.fromEntries(new FormData(form)));
+        setStatus('sending');
+        try {
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body,
+            });
+            if (response.status === 429) return setStatus('limited');
+            if (response.status === 400) return setStatus('invalid');
+            if (!response.ok || !(await response.json()).sent) return setStatus('error');
+            form.reset();
+            setStatus('sent');
+        } catch {
+            setStatus('error');
+        }
+    }
+
     return (
         <section id="contact" className="py-20">
             <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -39,23 +64,32 @@ const Contact = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     className="glass p-4 sm:p-8 rounded-3xl space-y-6"
-                    onSubmit={(e) => e.preventDefault()}
+                    onSubmit={submit}
                 >
+                    <input hidden tabIndex={-1} autoComplete="off" name="website" />
                     <div>
-                        <label className="block text-sm text-gray-400 mb-2">Name</label>
-                        <input type="text" className="w-full bg-black/50 border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-neon-blue transition-colors" placeholder="Your Name" />
+                        <label htmlFor="contact-name" className="block text-sm text-gray-400 mb-2">Name</label>
+                        <input type="text" id="contact-name" name="name" required maxLength={100} className="w-full bg-black/50 border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-neon-blue transition-colors" placeholder="Your Name" />
                     </div>
                     <div>
-                        <label className="block text-sm text-gray-400 mb-2">Email</label>
-                        <input type="email" className="w-full bg-black/50 border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-neon-blue transition-colors" placeholder="your@email.com" />
+                        <label htmlFor="contact-email" className="block text-sm text-gray-400 mb-2">Email</label>
+                        <input type="email" id="contact-email" name="email" required maxLength={254} className="w-full bg-black/50 border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-neon-blue transition-colors" placeholder="your@email.com" />
                     </div>
                     <div>
-                        <label className="block text-sm text-gray-400 mb-2">Message</label>
-                        <textarea rows="4" className="w-full bg-black/50 border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-neon-blue transition-colors" placeholder="Say hello..."></textarea>
+                        <label htmlFor="contact-message" className="block text-sm text-gray-400 mb-2">Message</label>
+                        <textarea rows="4" id="contact-message" name="message" required maxLength={5000} className="w-full bg-black/50 border border-white/10 rounded-lg p-3 text-white focus:outline-none focus:border-neon-blue transition-colors" placeholder="Say hello..."></textarea>
                     </div>
-                    <button className="w-full bg-gradient-to-r from-neon-blue to-neon-purple text-black font-bold py-4 rounded-lg hover:opacity-90 transition-opacity flex justify-center items-center gap-2">
-                        Send Message <Send size={18} />
+                    <button type="submit" disabled={status === 'sending'} className="disabled:opacity-60 w-full bg-gradient-to-r from-neon-blue to-neon-purple text-black font-bold py-4 rounded-lg hover:opacity-90 transition-opacity flex justify-center items-center gap-2">
+                        {status === 'sending' ? 'Sending…' : 'Send Message'} <Send size={18} />
                     </button>
+                    <div role="status" className="text-sm empty:hidden">
+                        {status === 'sent' && 'Message sent. Thank you!'}
+                        {status === 'limited' && 'Please wait a minute before trying again.'}
+                        {status === 'invalid' && 'Check your name, email address and message.'}
+                        {status === 'error' && (
+                            <span>Delivery could not be confirmed. <a className="underline text-neon-blue" href="mailto:rajarajendraprasad123@gmail.com">Email me directly</a>.</span>
+                        )}
+                    </div>
                 </Motion.form>
             </div>
         </section>
