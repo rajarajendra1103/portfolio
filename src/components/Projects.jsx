@@ -4,6 +4,7 @@ import { ArrowUpRight, Github, Play } from 'lucide-react'
 const projects = [
   {
     title: 'Histograph', category: 'Research', cover: 'histograph', color: '#c4a4ff',
+    video: 'https://youtu.be/oohWp7y7ArE?si=d-X7F1qUBLQvCkpB',
     summary: 'Explore connections between historical events and trace claims back to passages in primary sources.',
   },
   {
@@ -13,6 +14,7 @@ const projects = [
   },
   {
     title: 'ReconIQ', category: 'Finance', cover: 'reconiq', color: '#5eead4',
+    video: 'https://youtu.be/cLX_cuIR3dU?si=DYk3RWPr_O42N_ne',
     summary: 'Match payments to settlement statements, spot missing payouts and forecast cash flow for online stores.',
   },
   {
@@ -48,7 +50,7 @@ export default function Projects() {
               <p className="text-slate-300 text-sm leading-6">{summary}</p>
             </div>
             <footer className="flex items-center justify-between px-5 py-3 border-t border-white/10 bg-black/25">
-              {video && <a className="flex items-center gap-1 text-sm hover:underline min-h-11" href={video} target="_blank" rel="noreferrer"><Play size={16} /> Video</a>}
+              {video && <a className="flex items-center gap-1 text-sm hover:underline min-h-11" aria-label={`Watch ${title} demo`} href={video} target="_blank" rel="noreferrer"><Play size={16} /> Video</a>}
               <a href={demo || `https://github.com/rajarajendra1103/${title.replaceAll(' ', '-')}`}
                 target="_blank" rel="noreferrer" aria-label={`${title} ${demo ? 'live demo' : 'on GitHub'}`}
                 className="ml-auto flex items-center gap-2 rounded-full px-4 min-h-11 text-sm font-semibold text-black bg-[var(--accent)] hover:brightness-110">

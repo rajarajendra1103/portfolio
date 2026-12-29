@@ -1,56 +1,40 @@
-import React from 'react';
-import { motion as Motion } from 'framer-motion';
-import { User, Code2, Brain, Sparkles } from 'lucide-react';
+import { ArrowUpRight, BookOpen, FileText, MapPin, Search } from 'lucide-react'
+import { resumeUrl } from './profile'
 
-const About = () => {
-    return (
-        <section id="about" className="py-12 relative">
-            <div className="glass rounded-3xl p-4 sm:p-8 lg:p-12 border-l-4 border-neon-purple shadow-[0_0_30px_rgba(176,38,255,0.15)]">
-                <Motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6 }}
-                >
-                    <div className="flex items-center gap-3 mb-8">
-                        <User className="text-neon-purple" size={36} />
-                        <h2 className="text-2xl sm:text-4xl font-bold text-neon-purple font-orbitron tracking-wide">About Me</h2>
-                    </div>
-
-                    <div className="grid lg:grid-cols-2 gap-10 items-center">
-                        <div className="space-y-6">
-                            <p className="text-gray-300 text-lg leading-relaxed">
-                                I am a <strong className="text-white font-semibold">Computer Science student</strong> specializing in <span className="text-neon-blue">Data Science</span> at NRI Institute of Technology, Vijayawada.
-                                My passion lies in <strong className="text-neon-pink">Vibe Coding</strong>—creating software that feels alive, dynamic, and impactful.
-                            </p>
-                            <p className="text-gray-300 text-lg leading-relaxed">
-                                Currently, I am actively developing skills in Web Development and AI.
-                                I love building real-world applications, from classification websites to next-gen storytelling platforms using AI tools.
-                            </p>
-                        </div>
-
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div className="glass p-5 rounded-2xl border border-white/10 hover:border-neon-blue/40 transition-all">
-                                <Code2 className="text-neon-blue mb-3" size={28} />
-                                <h3 className="font-bold text-white mb-1">Web Development</h3>
-                                <p className="text-xs text-gray-400">Crafting dynamic & interactive web applications</p>
-                            </div>
-                            <div className="glass p-5 rounded-2xl border border-white/10 hover:border-neon-purple/40 transition-all">
-                                <Brain className="text-neon-purple mb-3" size={28} />
-                                <h3 className="font-bold text-white mb-1">Data Science & AI</h3>
-                                <p className="text-xs text-gray-400">Leveraging data insights & AI tools</p>
-                            </div>
-                            <div className="glass p-5 rounded-2xl border border-white/10 hover:border-neon-pink/40 transition-all sm:col-span-2">
-                                <Sparkles className="text-neon-pink mb-3" size={28} />
-                                <h3 className="font-bold text-white mb-1">Vibe Coding</h3>
-                                <p className="text-xs text-gray-400">Building seamless digital experiences driven by modern AI ideation</p>
-                            </div>
-                        </div>
-                    </div>
-                </Motion.div>
-            </div>
-        </section>
-    );
-};
-
-export default About;
+export default function About() {
+  return (
+    <section id="about" className="mx-auto max-w-6xl pt-16">
+      <div className="grid items-center gap-8 rounded-3xl border border-white/10 bg-gradient-to-br from-[#112535] via-[#10121e] to-[#211531] p-5 sm:p-10 lg:grid-cols-[1.35fr_1fr] lg:gap-14">
+        <div>
+          <div className="mb-4 flex items-center gap-2 text-sm text-cyan-300">
+            <MapPin size={16} /> Vijayawada, India
+          </div>
+          <h2 className="mb-5 text-3xl font-bold sm:text-4xl">About <span className="text-gradient">Me</span></h2>
+          <p className="leading-7 text-slate-200">
+            I’m Raja, a Computer Science student specializing in Data Science at NRI Institute of Technology.
+          </p>
+          <p className="mt-3 leading-7 text-slate-300">
+            I like building tools that help people find and verify information. With TubeSearch,
+            I explored how to find older videos. With Histograph, I focused on tracing historical claims back to their sources.
+          </p>
+          <a href={resumeUrl} target="_blank" rel="noreferrer"
+            className="mt-6 inline-flex min-h-12 items-center gap-2 rounded-full bg-neon-blue px-5 font-semibold text-black hover:bg-cyan-200">
+            <FileText size={18} /> See my résumé <ArrowUpRight size={18} />
+          </a>
+        </div>
+        <div className="grid gap-3">
+          <div className="rounded-2xl border border-white/10 bg-black/20 p-5">
+            <Search className="mb-3 text-cyan-300" />
+            <h3 className="font-semibold">Web development</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-300">Search tools and responsive interfaces for phones and desktops.</p>
+          </div>
+          <div className="rounded-2xl border border-white/10 bg-black/20 p-5">
+            <BookOpen className="mb-3 text-violet-300" />
+            <h3 className="font-semibold">Data science & AI</h3>
+            <p className="mt-2 text-sm leading-6 text-slate-300">Connecting records, comparing sources and spotting discrepancies in data.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

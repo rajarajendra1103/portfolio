@@ -1,10 +1,9 @@
 import { useState } from 'react'
-import { Atom, Code2, Terminal, Sparkles, Bot, Orbit, WandSparkles, Plus, Minus } from 'lucide-react'
+import { Code2, Terminal, Sparkles, Bot, Orbit, WandSparkles, Plus, Minus } from 'lucide-react'
 
 const skills = [
-  ['React', Atom, '#67e8f9', 'Build reusable components and manage interactive views like this grid.'],
-  ['HTML & CSS', Code2, '#fdba74', 'Structure pages with semantic HTML and adapt layouts to different screens.'],
   ['Basic Python', Terminal, '#fde68a', 'Write small scripts and practice algorithms and data structures.'],
+  ['HTML & CSS', Code2, '#fdba74', 'Structure pages with semantic HTML and adapt layouts to different screens.'],
   ['ChatGPT', Bot, '#6ee7b7', 'Explore alternative solutions and work through bugs.'],
   ['Gemini AI', Sparkles, '#93c5fd', 'Compare ideas and turn long documents into concise notes.'],
   ['Antigravity IDE', Orbit, '#c4b5fd', 'Plan changes, edit files and review code with an AI assistant.'],
@@ -43,7 +42,7 @@ export default function Skills() {
       <p className="text-center text-sm text-slate-400 mt-3 mb-7">Select a skill to see how I use it.</p>
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {skills.map((skill, index) => (
-          <SkillTile key={skill[0]} skill={skill} className={index === 0 ? 'col-span-2' : ''} />
+          <SkillTile key={skill[0]} skill={skill} className={index === 0 || index === skills.length - 1 ? 'col-span-2' : ''} />
         ))}
       </div>
     </section>

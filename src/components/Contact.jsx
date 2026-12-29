@@ -1,4 +1,4 @@
-import React from 'react';
+import { phoneUrl } from './profile';
 import { motion as Motion } from 'framer-motion';
 import { Mail, Phone, Send } from 'lucide-react';
 
@@ -25,12 +25,12 @@ const Contact = () => {
                             <span>rajarajendraprasad123@gmail.com</span>
                         </a>
 
-                        <div className="flex items-center gap-4 text-gray-300 p-4 glass rounded-xl w-fit max-w-full [overflow-wrap:anywhere]">
+                        <a href={phoneUrl} className="flex items-center gap-4 text-gray-300 hover:text-white p-4 glass rounded-xl w-fit max-w-full [overflow-wrap:anywhere]">
                             <div className="w-10 h-10 rounded-full bg-neon-purple/10 flex items-center justify-center text-neon-purple">
                                 <Phone size={20} />
                             </div>
                             <span>8985269777</span>
-                        </div>
+                        </a>
                     </div>
                 </Motion.div>
 

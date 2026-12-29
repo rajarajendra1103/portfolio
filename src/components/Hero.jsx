@@ -1,6 +1,15 @@
-import React from 'react';
+import { createElement } from "react";
+import { resumeUrl } from './profile';
 import { motion as Motion } from 'framer-motion';
-import { ArrowRight, Github, Linkedin, Mail, Youtube } from 'lucide-react';
+import { ArrowRight, Github, Linkedin, Mail, Youtube, FileText } from 'lucide-react';
+
+const shortcuts = [
+    { label: 'GitHub', href: 'https://github.com/rajarajendra1103', icon: Github },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/raja-rajendra-prasad-chodagiri-67256331b', icon: Linkedin },
+    { label: 'YouTube', href: 'https://www.youtube.com/@rajarajendraprasadch7', icon: Youtube },
+    { label: 'Email', href: 'mailto:rajarajendraprasad123@gmail.com', icon: Mail },
+    { label: 'See my résumé', href: resumeUrl, icon: FileText },
+];
 
 const Hero = () => {
     return (
@@ -28,7 +37,7 @@ const Hero = () => {
                 </h2>
 
                 <p className="max-w-xl mx-auto text-gray-400 mb-10 leading-relaxed">
-                    Computer Science Student specializing in Data Science. Building next-gen web experiences with React and AI.
+                    Computer Science Student specializing in Data Science. I build web apps and explore AI with Python.
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-3 sm:gap-6 justify-center">
@@ -51,11 +60,17 @@ const Hero = () => {
                     </Motion.a>
                 </div>
 
-                <div className="mt-12 flex flex-col sm:flex-row gap-3 sm:gap-6 justify-center">
-                    <a href="https://github.com/rajarajendra1103" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors"><Github size={24} /></a>
-                    <a href="https://www.linkedin.com/in/raja-rajendra-prasad-chodagiri-67256331b" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors"><Linkedin size={24} /></a>
-                    <a href="https://www.youtube.com/@rajarajendraprasadch7" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors"><Youtube size={24} /></a>
-                    <a href="mailto:rajarajendraprasad123@gmail.com" className="text-gray-400 hover:text-white transition-colors"><Mail size={24} /></a>
+                <div role="group" aria-label="Profile shortcuts"
+                    className="mt-7 mx-auto flex w-fit max-w-full items-center justify-center gap-1 sm:gap-3">
+                    {shortcuts.map(({ label, href, icon: Icon }) => (
+                        <a key={label} href={href} aria-label={label} title={label}
+                            target={href.startsWith('https:') || href === resumeUrl ? '_blank' : undefined}
+                            rel="noreferrer"
+                            className="flex h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-white/10 bg-white/5 text-slate-200 hover:border-neon-blue hover:text-neon-blue focus-visible:outline-neon-blue">
+                            {createElement(Icon, { size: 21, "aria-hidden": true })}
+                            {href === resumeUrl && <span className="hidden sm:inline pr-3 text-sm">Résumé</span>}
+                        </a>
+                    ))}
                 </div>
             </Motion.div>
 
